@@ -1,0 +1,88 @@
+/* Core Layout */
+body {
+    background-color: #1a1a2e;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.counter {
+    text-align: center;
+}
+
+/* THE FIX: overflow: hidden clips the numbers that aren't active */
+.nums {
+    color: #e94560;
+    font-size: 80px;
+    position: relative;
+    height: 100px;
+    width: 200px;
+    overflow: hidden; 
+    margin: 0 auto;
+}
+
+.nums span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Starting position is pushed 300% down and rotated out of view */
+    transform: translate(-50%, 300%) rotate(120deg); 
+    transform-origin: bottom center;
+}
+
+/* Animation triggers */
+.nums span.in {
+    animation: goIn 0.5s ease-in-out forwards;
+}
+
+.nums span.out {
+    animation: goOut 0.5s ease-in-out forwards;
+}
+
+/* Keyframes: Smooth swinging in and out */
+@keyframes goIn {
+    0% { transform: translate(-50%, 300%) rotate(120deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes goOut {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, 50%) rotate(-120deg); }
+}
+
+/* Final Screen display logic */
+.final {
+    display: none;
+    text-align: center;
+}
+
+.final.show {
+    display: block;
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1.5); }
+}
+
+.counter.hide {
+    display: none;
+}
+
+.replay {
+    background-color: #e94560;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 15px;
+}
